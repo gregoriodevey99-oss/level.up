@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LEVEL UP: descubrí 40 videojuegos de 8 géneros, explorá el catálogo y probá nuestro carrito interactivo.">
+    <meta name="theme-color" content="#141414">
+    <title>LEVEL UP | Videojuegos</title>
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <!-- Encabezado y navegación -->
+    <header class="encabezado">
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a href="#inicio" class="logo" aria-label="LEVEL UP - Inicio">
+                <img src="img/logo.png" alt="LEVEL UP">
+            </a>
+            <ul class="menu" id="menu-principal">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#juegos">Videojuegos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="acciones-menu">
+                <button type="button" id="boton-tema" class="boton-tema" aria-label="Activar modo claro" title="Activar modo claro">
+                    <span id="icono-tema" aria-hidden="true">☀</span><span id="texto-tema">Modo claro</span>
+                </button>
+                <button type="button" id="abrir-carrito" class="boton-carrito" aria-label="Abrir carrito, 0 juegos" aria-haspopup="dialog">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.3 11h11.5l2.2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+                    <span>Carrito</span><span id="cantidad-carrito" class="cantidad-carrito" aria-hidden="true">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main id="contenido">
+        <!-- Inicio / Hero -->
+        <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+            <div class="hero-contenido">
+                <span class="hero-etiqueta">BIENVENIDO AL MUNDO GAMER</span>
+                <h1 id="titulo-inicio">Tu próxima aventura<br>comienza acá.</h1>
+                <p class="hero-subtitulo">Descubrí. Jugá. Subí de nivel.</p>
+                <p>Explorá videojuegos de diferentes géneros, descubrí nuevas aventuras y encontrá tu próximo juego favorito con LEVEL UP.</p>
+                <a href="#juegos" class="boton-principal">Explorar videojuegos <span aria-hidden="true">→</span></a>
+                <div class="hero-datos"><span><strong>40</strong> videojuegos</span><span><strong>8</strong> categorías</span></div>
+            </div>
+        </section>
+        <!-- Catálogo -->
+        <section id="juegos" class="catalogo" aria-labelledby="titulo-catalogo">
+            <div class="seccion-titulo">
+                <span class="etiqueta-seccion">ENCONTRÁ TU PRÓXIMO JUEGO</span>
+                <h2 id="titulo-catalogo">Explorá nuestros videojuegos</h2>
+                <p>Descubrí nuevos mundos y encontrá tu próxima aventura.</p>
+            </div>
+            <div class="buscador">
+                <label for="buscar">Buscar videojuegos</label>
+                <input type="search" id="buscar" placeholder="¿Qué videojuego estás buscando?" autocomplete="off">
+            </div>
+            <div class="filtros" role="group" aria-label="Filtrar por categoría">
+                <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-filtro="accion" aria-pressed="false">Acción</button>
+                <button type="button" data-filtro="aventura" aria-pressed="false">Aventura</button>
+                <button type="button" data-filtro="disparos" aria-pressed="false">Disparos</button>
+                <button type="button" data-filtro="deportes" aria-pressed="false">Deportes</button>
+                <button type="button" data-filtro="carreras" aria-pressed="false">Carreras</button>
+                <button type="button" data-filtro="terror" aria-pressed="false">Terror</button>
+                <button type="button" data-filtro="rol" aria-pressed="false">Rol (RPG)</button>
+                <button type="button" data-filtro="estrategia" aria-pressed="false">Estrategia</button>
+            </div>
+            <div class="catalogo-info">
+                <p id="resultado-busqueda" role="status">40 videojuegos encontrados</p>
+                <p class="nota-demo">Precios de demostración en ARS. Sin ventas reales.</p>
+            </div>
+            <div class="contenedor-juegos">
+                <article class="tarjeta" data-id="marvel-spider-man" data-categoria="accion" data-precio="29900">
+                    <div class="portada">
+                        <img src="img/juegos/marvel-spider-man.svg" alt="Portada de Marvel&#x27;s Spider-Man" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Acción</span>
+                        <h3>Marvel&#x27;s Spider-Man</h3>
+                        <p>Recorré Nueva York y combatí a sus villanos como Spider-Man.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 29.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Marvel&#x27;s Spider-Man al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="batman-arkham-knight" data-categoria="accion" data-precio="14900">
+                    <div class="portada">
+                        <img src="img/juegos/batman-arkham-knight.svg" alt="Portada de Batman: Arkham Knight" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Acción</span>
+                        <h3>Batman: Arkham Knight</h3>
+                        <p>Protegé Gotham City utilizando las habilidades de Batman.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 14.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Batman: Arkham Knight al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="devil-may-cry-5" data-categoria="accion" data-precio="24900">
+                    <div class="portada">
+                        <img src="img/juegos/devil-may-cry-5.svg" alt="Portada de Devil May Cry 5" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Acción</span>
+                        <h3>Devil May Cry 5</h3>
+                        <p>Enfrentá demonios con combos de combate espectaculares.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 24.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Devil May Cry 5 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="sekiro-shadows-die-twice" data-categoria="accion" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/sekiro-shadows-die-twice.svg" alt="Portada de Sekiro: Shadows Die Twice" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Acción</span>
+                        <h3>Sekiro: Shadows Die Twice</h3>
+                        <p>Convertite en un guerrero shinobi y dominá el combate con espada.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Sekiro: Shadows Die Twice al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="ghost-of-tsushima" data-categoria="accion" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/ghost-of-tsushima.svg" alt="Portada de Ghost of Tsushima" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Acción</span>
+                        <h3>Ghost of Tsushima</h3>
+                        <p>Defendé la isla de Tsushima como un guerrero samurái.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Ghost of Tsushima al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="god-of-war-ragnarok" data-categoria="aventura" data-precio="44900">
+                    <div class="portada">
+                        <img src="img/juegos/god-of-war-ragnarok.svg" alt="Portada de God of War Ragnarök" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Aventura</span>
+                        <h3>God of War Ragnarök</h3>
+                        <p>Acompañá a Kratos y Atreus en una aventura por la mitología nórdica.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 44.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar God of War Ragnarök al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="assassins-creed-odyssey" data-categoria="aventura" data-precio="22900">
+                    <div class="portada">
+                        <img src="img/juegos/assassins-creed-odyssey.svg" alt="Portada de Assassin&#x27;s Creed Odyssey" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Aventura</span>
+                        <h3>Assassin&#x27;s Creed Odyssey</h3>
+                        <p>Explorá la antigua Grecia y descubrí sus secretos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 22.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Assassin&#x27;s Creed Odyssey al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="uncharted-4" data-categoria="aventura" data-precio="24900">
+                    <div class="portada">
+                        <img src="img/juegos/uncharted-4.svg" alt="Portada de Uncharted 4" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Aventura</span>
+                        <h3>Uncharted 4</h3>
+                        <p>Acompañá a Nathan Drake en una búsqueda de tesoros perdidos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 24.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Uncharted 4 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="minecraft" data-categoria="aventura" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/minecraft-real.jpg" alt="Portada de Minecraft" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Aventura</span>
+                        <h3>Minecraft</h3>
+                        <p>Construí, explorá y sobreviví en un mundo de posibilidades.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Minecraft al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="zelda-breath-of-the-wild" data-categoria="aventura" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/zelda-breath-of-the-wild.svg" alt="Portada de The Legend of Zelda: Breath of the Wild" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Aventura</span>
+                        <h3>The Legend of Zelda: Breath of the Wild</h3>
+                        <p>Explorá Hyrule y descubrí un mundo lleno de misterios.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar The Legend of Zelda: Breath of the Wild al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="call-of-duty-modern-warfare-ii" data-categoria="disparos" data-precio="44900">
+                    <div class="portada">
+                        <img src="img/juegos/call-of-duty-modern-warfare-ii.svg" alt="Portada de Call of Duty: Modern Warfare II" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Disparos</span>
+                        <h3>Call of Duty: Modern Warfare II</h3>
+                        <p>Participá en misiones militares y combates multijugador.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 44.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Call of Duty: Modern Warfare II al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="battlefield-2042" data-categoria="disparos" data-precio="24900">
+                    <div class="portada">
+                        <img src="img/juegos/battlefield-2042.svg" alt="Portada de Battlefield 2042" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Disparos</span>
+                        <h3>Battlefield 2042</h3>
+                        <p>Participá en grandes batallas con vehículos y equipos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 24.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Battlefield 2042 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="valorant" data-categoria="disparos" data-precio="0">
+                    <div class="portada">
+                        <img src="img/juegos/valorant.svg" alt="Portada de Valorant" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Disparos</span>
+                        <h3>Valorant</h3>
+                        <p>Combiná precisión, estrategia y habilidades especiales.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">Gratis</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Valorant al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="fortnite" data-categoria="disparos" data-precio="0">
+                    <div class="portada">
+                        <img src="img/juegos/fortnite-real.jpg" alt="Portada de Fortnite" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Disparos</span>
+                        <h3>Fortnite</h3>
+                        <p>Competí contra otros jugadores y convertite en el último sobreviviente.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">Gratis</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Fortnite al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="apex-legends" data-categoria="disparos" data-precio="0">
+                    <div class="portada">
+                        <img src="img/juegos/apex-legends.svg" alt="Portada de Apex Legends" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Disparos</span>
+                        <h3>Apex Legends</h3>
+                        <p>Formá un equipo de leyendas y competí por la victoria.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">Gratis</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Apex Legends al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="ea-sports-fc-24" data-categoria="deportes" data-precio="29900">
+                    <div class="portada">
+                        <img src="img/juegos/ea-sports-fc-24.svg" alt="Portada de EA Sports FC 24" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Deportes</span>
+                        <h3>EA Sports FC 24</h3>
+                        <p>Disfrutá del fútbol con tus equipos y jugadores favoritos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 29.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar EA Sports FC 24 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="nba-2k24" data-categoria="deportes" data-precio="29900">
+                    <div class="portada">
+                        <img src="img/juegos/nba-2k24.svg" alt="Portada de NBA 2K24" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Deportes</span>
+                        <h3>NBA 2K24</h3>
+                        <p>Competí en partidos de básquet y desarrollá tu propia carrera.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 29.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar NBA 2K24 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="madden-nfl-24" data-categoria="deportes" data-precio="29900">
+                    <div class="portada">
+                        <img src="img/juegos/madden-nfl-24.svg" alt="Portada de Madden NFL 24" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Deportes</span>
+                        <h3>Madden NFL 24</h3>
+                        <p>Dirigí tu equipo y competí en partidos de fútbol americano.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 29.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Madden NFL 24 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="wwe-2k24" data-categoria="deportes" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/wwe-2k24.svg" alt="Portada de WWE 2K24" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Deportes</span>
+                        <h3>WWE 2K24</h3>
+                        <p>Subí al ring y competí con las estrellas de la lucha libre.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar WWE 2K24 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="tony-hawks-pro-skater-1-2" data-categoria="deportes" data-precio="24900">
+                    <div class="portada">
+                        <img src="img/juegos/tony-hawks-pro-skater-1-2.svg" alt="Portada de Tony Hawk&#x27;s Pro Skater 1 + 2" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Deportes</span>
+                        <h3>Tony Hawk&#x27;s Pro Skater 1 + 2</h3>
+                        <p>Realizá trucos de skate y superá diferentes desafíos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 24.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Tony Hawk&#x27;s Pro Skater 1 + 2 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="forza-horizon-5" data-categoria="carreras" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/forza-horizon-5.svg" alt="Portada de Forza Horizon 5" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Carreras</span>
+                        <h3>Forza Horizon 5</h3>
+                        <p>Conducí increíbles automóviles por un mundo abierto inspirado en México.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Forza Horizon 5 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="need-for-speed-heat" data-categoria="carreras" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/need-for-speed-heat.svg" alt="Portada de Need for Speed Heat" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Carreras</span>
+                        <h3>Need for Speed Heat</h3>
+                        <p>Personalizá tus autos y competí en carreras callejeras.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Need for Speed Heat al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="gran-turismo-7" data-categoria="carreras" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/gran-turismo-7.svg" alt="Portada de Gran Turismo 7" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Carreras</span>
+                        <h3>Gran Turismo 7</h3>
+                        <p>Experimentá la conducción y competí en circuitos automovilísticos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Gran Turismo 7 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="f1-24" data-categoria="carreras" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/f1-24.svg" alt="Portada de F1 24" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Carreras</span>
+                        <h3>F1 24</h3>
+                        <p>Competí como piloto en la Fórmula 1.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar F1 24 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="mario-kart-8-deluxe" data-categoria="carreras" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/mario-kart-8-deluxe.svg" alt="Portada de Mario Kart 8 Deluxe" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Carreras</span>
+                        <h3>Mario Kart 8 Deluxe</h3>
+                        <p>Competí en divertidos circuitos con los personajes de Nintendo.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Mario Kart 8 Deluxe al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="resident-evil-4" data-categoria="terror" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/resident-evil-4.svg" alt="Portada de Resident Evil 4" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Terror</span>
+                        <h3>Resident Evil 4</h3>
+                        <p>Acompañá a Leon Kennedy en una peligrosa misión de rescate.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Resident Evil 4 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="silent-hill-2" data-categoria="terror" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/silent-hill-2.svg" alt="Portada de Silent Hill 2" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Terror</span>
+                        <h3>Silent Hill 2</h3>
+                        <p>Descubrí los misterios de un pueblo inquietante.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Silent Hill 2 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="outlast" data-categoria="terror" data-precio="9900">
+                    <div class="portada">
+                        <img src="img/juegos/outlast.svg" alt="Portada de Outlast" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Terror</span>
+                        <h3>Outlast</h3>
+                        <p>Investigá un misterioso lugar e intentá sobrevivir.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 9.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Outlast al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="alien-isolation" data-categoria="terror" data-precio="14900">
+                    <div class="portada">
+                        <img src="img/juegos/alien-isolation.svg" alt="Portada de Alien: Isolation" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Terror</span>
+                        <h3>Alien: Isolation</h3>
+                        <p>Sobreviví a una aterradora amenaza en una estación espacial.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 14.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Alien: Isolation al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="dead-space" data-categoria="terror" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/dead-space.svg" alt="Portada de Dead Space" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Terror</span>
+                        <h3>Dead Space</h3>
+                        <p>Enfrentá criaturas aterradoras a bordo de una nave espacial.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Dead Space al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="elden-ring" data-categoria="rol" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/elden-ring.svg" alt="Portada de Elden Ring" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Rol (RPG)</span>
+                        <h3>Elden Ring</h3>
+                        <p>Explorá las Tierras Intermedias y enfrentá poderosos enemigos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Elden Ring al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="the-witcher-3-wild-hunt" data-categoria="rol" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/the-witcher-3-wild-hunt.svg" alt="Portada de The Witcher 3: Wild Hunt" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Rol (RPG)</span>
+                        <h3>The Witcher 3: Wild Hunt</h3>
+                        <p>Convertite en Geralt de Rivia y explorá un mundo de fantasía.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar The Witcher 3: Wild Hunt al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="the-elder-scrolls-v-skyrim" data-categoria="rol" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/the-elder-scrolls-v-skyrim.svg" alt="Portada de The Elder Scrolls V: Skyrim" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Rol (RPG)</span>
+                        <h3>The Elder Scrolls V: Skyrim</h3>
+                        <p>Desarrollá tu personaje y explorá un mundo de magia y dragones.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar The Elder Scrolls V: Skyrim al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="cyberpunk-2077" data-categoria="rol" data-precio="34900">
+                    <div class="portada">
+                        <img src="img/juegos/cyberpunk-2077.svg" alt="Portada de Cyberpunk 2077" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Rol (RPG)</span>
+                        <h3>Cyberpunk 2077</h3>
+                        <p>Descubrí Night City y desarrollá tu propia historia futurista.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 34.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Cyberpunk 2077 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="baldurs-gate-3" data-categoria="rol" data-precio="39900">
+                    <div class="portada">
+                        <img src="img/juegos/baldurs-gate-3.svg" alt="Portada de Baldur&#x27;s Gate 3" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Rol (RPG)</span>
+                        <h3>Baldur&#x27;s Gate 3</h3>
+                        <p>Formá un grupo de aventureros y tomá decisiones que cambian la historia.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 39.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Baldur&#x27;s Gate 3 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="age-of-empires-iv" data-categoria="estrategia" data-precio="24900">
+                    <div class="portada">
+                        <img src="img/juegos/age-of-empires-iv.svg" alt="Portada de Age of Empires IV" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Estrategia</span>
+                        <h3>Age of Empires IV</h3>
+                        <p>Construí civilizaciones, administrá recursos y expandí tu imperio.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 24.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Age of Empires IV al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="civilization-vi" data-categoria="estrategia" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/civilization-vi.svg" alt="Portada de Civilization VI" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Estrategia</span>
+                        <h3>Civilization VI</h3>
+                        <p>Desarrollá una civilización desde la antigüedad hasta la era moderna.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Civilization VI al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="starcraft-ii" data-categoria="estrategia" data-precio="0">
+                    <div class="portada">
+                        <img src="img/juegos/starcraft-ii.svg" alt="Portada de StarCraft II" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Estrategia</span>
+                        <h3>StarCraft II</h3>
+                        <p>Administrá recursos y dirigí ejércitos en conflictos galácticos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">Gratis</strong>
+                            <button type="button" class="agregar" aria-label="Agregar StarCraft II al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="xcom-2" data-categoria="estrategia" data-precio="14900">
+                    <div class="portada">
+                        <img src="img/juegos/xcom-2.svg" alt="Portada de XCOM 2" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Estrategia</span>
+                        <h3>XCOM 2</h3>
+                        <p>Dirigí un equipo de resistencia en combates tácticos por turnos.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 14.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar XCOM 2 al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-id="total-war-rome-ii" data-categoria="estrategia" data-precio="19900">
+                    <div class="portada">
+                        <img src="img/juegos/total-war-rome-ii.svg" alt="Portada de Total War: Rome II" loading="lazy" decoding="async">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="categoria">Estrategia</span>
+                        <h3>Total War: Rome II</h3>
+                        <p>Administrá tu imperio y dirigí grandes batallas históricas.</p>
+                        <div class="tarjeta-compra">
+                            <strong class="precio">$ 19.900</strong>
+                            <button type="button" class="agregar" aria-label="Agregar Total War: Rome II al carrito">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p id="sin-resultados" class="sin-resultados" hidden>No encontramos juegos con esa búsqueda. Probá otro nombre o categoría.</p>
+        </section>
+        <!-- Sobre nosotros -->
+        <section id="nosotros" class="nosotros" aria-labelledby="titulo-nosotros">
+            <div class="seccion-titulo">
+                <span class="etiqueta-seccion">CONOCÉ NUESTRO PROYECTO</span>
+                <h2 id="titulo-nosotros">Sobre LEVEL UP</h2>
+                <p>LEVEL UP es un proyecto creado para los amantes de los videojuegos. Nuestro objetivo es ayudarte a descubrir nuevos juegos y encontrar experiencias que se adapten a tus gustos.</p>
+            </div>
+            <div class="contenedor-nosotros">
+                <article class="tarjeta-nosotros"><h3>Nuestra misión</h3><p>Facilitar el descubrimiento de videojuegos mediante una plataforma moderna, intuitiva y accesible.</p></article>
+                <article class="tarjeta-nosotros"><h3>Nuestra visión</h3><p>Construir un espacio donde los jugadores puedan explorar nuevos mundos y compartir su pasión por los videojuegos.</p></article>
+                <article class="tarjeta-nosotros"><h3>¿Qué ofrecemos?</h3><ul><li>Catálogo de videojuegos.</li><li>Diferentes categorías.</li><li>Buscador interactivo.</li><li>Carrito de compra de demostración.</li><li>Modo claro y oscuro.</li><li>Diseño adaptable a todos los dispositivos.</li></ul></article>
+            </div>
+            <div class="estadisticas">
+                <div class="estadistica"><strong>40</strong><p>Videojuegos</p></div>
+                <div class="estadistica"><strong>8</strong><p>Categorías</p></div>
+                <div class="estadistica"><strong>100%</strong><p>Acceso gratuito al sitio</p></div>
+            </div>
+        </section>
+        <!-- Contacto -->
+        <section id="contacto" class="contacto" aria-labelledby="titulo-contacto">
+            <div class="seccion-titulo"><span class="etiqueta-seccion">CONECTÁ CON NOSOTROS</span><h2 id="titulo-contacto">Contactanos</h2><p>¿Tenés alguna consulta o sugerencia? Escribinos.</p></div>
+            <div class="contenedor-contacto">
+                <form id="formulario-contacto">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ingresá tu nombre" required maxlength="100">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="Ingresá tu correo" required maxlength="254">
+                    <label for="asunto">Motivo de contacto</label>
+                    <select id="asunto" name="asunto" required>
+                        <option value="">Seleccioná una opción</option><option value="consulta">Consulta general</option><option value="recomendacion">Sugerir un videojuego</option><option value="error">Informar un error</option><option value="otro">Otro</option>
+                    </select>
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu mensaje..." required maxlength="1500"></textarea>
+                    <button type="submit" class="boton-principal">Enviar mensaje</button>
+                    <p class="nota-demo">Formulario de demostración: no envía correos reales.</p>
+                    <p id="mensaje-confirmacion" class="confirmacion" role="status" hidden></p>
+                </form>
+                <div class="informacion-contacto">
+                    <h3>Comunidad LEVEL UP</h3><p>Compartí tu pasión por los videojuegos y descubrí comunidades gamer.</p>
+                    <h3>Explorá estas plataformas</h3>
+                    <div class="redes-sociales">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                        <a href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Carrito de compras -->
+    <dialog id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+        <div class="carrito-cabecera">
+            <div><span class="etiqueta-seccion">TU SELECCIÓN</span><h2 id="titulo-carrito">Mi carrito</h2></div>
+            <button type="button" id="cerrar-carrito" class="cerrar-carrito" aria-label="Cerrar carrito" autofocus>×</button>
+        </div>
+        <div class="carrito-cuerpo">
+            <p id="carrito-vacio" class="carrito-vacio">Tu carrito está vacío. Agregá un videojuego para empezar.</p>
+            <ul id="lista-carrito" class="lista-carrito" aria-label="Videojuegos en el carrito"></ul>
+            <p id="compra-confirmacion" class="confirmacion" role="status" hidden></p>
+        </div>
+        <div class="carrito-pie">
+            <div class="carrito-total"><span>Total</span><strong id="total-carrito">$ 0</strong></div>
+            <p class="nota-demo">Precios de ejemplo. No se realizará ningún cobro.</p>
+            <button type="button" id="comprar" class="boton-principal comprar" disabled>Comprar</button>
+            <button type="button" id="seguir-comprando" class="boton-secundario">Seguir explorando</button>
+        </div>
+    </dialog>
+    <div id="aviso" class="aviso" role="status" aria-live="polite" aria-atomic="true"></div>
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor-footer">
+            <div class="footer-marca"><h2>LEVEL UP</h2><p>Descubrí. Jugá. Subí de nivel.</p><p>Tu espacio para explorar el mundo gamer.</p></div>
+            <div class="footer-enlaces"><h3>Navegación</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#juegos">Videojuegos</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+            <div class="footer-redes"><h3>Plataformas gamer</h3><ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch</a></li></ul></div>
+        </div>
+        <div class="footer-inferior"><p>&copy; 2026 LEVEL UP · Desarrollado por Gregorio Devey.</p><p>Trabajo Final de Diseño Web.</p><a class="volver-arriba" href="#inicio">Volver al inicio ↑</a></div>
+    </footer>
+</body>
+</html>
